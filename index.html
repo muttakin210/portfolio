@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MD Muttakin — IT Support · Networking · Cybersecurity</title>
-  <meta name="description" content="Portfolio of MD Muttakin — Computer Science graduate (AIUB) specialising in IT Support, Networking (Cisco IOS, OSPF, VLAN) and Cybersecurity (Suricata, Nmap, Wireshark)." />
-  <meta name="author" content="MD Muttakin" />
+  <title>Md Muttakin — IT Support · Networking · Cybersecurity</title>
+  <meta name="description" content="Portfolio of Md Muttakin — Computer Science graduate (AIUB) specialising in IT Support, Networking (Cisco IOS, OSPF, VLAN) and Cybersecurity (Suricata, Nmap, Wireshark)." />
+  <meta name="author" content="Md Muttakin" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="MD Muttakin — IT Support · Networking · Cybersecurity" />
+  <meta property="og:title" content="Md Muttakin — IT Support · Networking · Cybersecurity" />
   <meta property="og:description" content="Networking & cybersecurity portfolio: Cisco IOS, Linux, Suricata IDS, automation and SOC lab projects." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
 </head>
 <body>
   <!-- Animated cyber / network background -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div class="scanline" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="nav" id="nav">
-    <a href="#hero" class="nav__logo">MD<span>_</span>Muttakin</a>
+    <a href="#hero" class="nav__logo">Md<span>_</span>Muttakin</a>
     <nav class="nav__links" id="navLinks">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -44,7 +46,7 @@
     <section class="hero" id="hero">
       <div class="hero__inner">
         <p class="hero__greeting">// initializing secure session...</p>
-        <h1 class="hero__name">MD <span class="accent">Muttakin</span></h1>
+        <h1 class="hero__name">Md <span class="accent">Muttakin</span></h1>
         <h2 class="hero__role">
           <span class="prompt">root@muttakin:~$</span>
           <span id="typed" class="typed"></span><span class="cursor">▋</span>
@@ -179,6 +181,13 @@
         </div>
       </div>
 
+      <div class="gh-snake reveal">
+        <h3 class="gh-sub">Contribution Snake</h3>
+        <div class="gh-snake__wrap">
+          <canvas id="snakeCanvas" aria-label="Animated snake traversing a contribution grid"></canvas>
+        </div>
+      </div>
+
       <div class="github__streak reveal">
         <img class="github__img" loading="lazy" alt="GitHub contribution streak for muttakin210"
           src="https://streak-stats.demolab.com?user=muttakin210&hide_border=true&background=0a0e1a&stroke=64ffda&ring=64ffda&fire=64ffda&currStreakLabel=64ffda&sideLabels=c6d2e0&dates=8595a8&sideNums=c6d2e0&currStreakNum=c6d2e0&dayLabels=8595a8" />
@@ -252,10 +261,10 @@
   </main>
 
   <footer class="footer">
-    <p>Designed &amp; built by <strong>MD Muttakin</strong> · Dhaka, Bangladesh</p>
+    <p>Designed &amp; built by <strong>Md Muttakin</strong> · Dhaka, Bangladesh</p>
     <p class="footer__meta">&copy; <span id="year"></span> · Secured with ❤ and good firewall rules</p>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

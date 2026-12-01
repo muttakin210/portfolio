@@ -190,6 +190,122 @@
   document.querySelectorAll('.gh-stat__num').forEach(function (el) { statObserver.observe(el); });
 
   /* ===========================================================
+     Matrix / hacker digital rain (back layer, opaque base)
+     =========================================================== */
+  (function matrixRain() {
+    var mc = document.getElementById('matrix-canvas');
+    if (!mc || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var mx = mc.getContext('2d');
+    var glyphs = 'アカサタナハマヤラワabcdef0123456789<>/{}[]#$%&*+=:.';
+    var fontSize = 14, cols, drops, MW, MH;
+    function size() {
+      MW = mc.width = window.innerWidth;
+      MH = mc.height = window.innerHeight;
+      cols = Math.ceil(MW / fontSize);
+      drops = [];
+      for (var i = 0; i < cols; i++) drops[i] = Math.floor(Math.random() * -40);
+    }
+    size();
+    window.addEventListener('resize', size);
+    mx.fillStyle = '#0a0e1a';
+    mx.fillRect(0, 0, MW, MH);
+    function draw() {
+      mx.fillStyle = 'rgba(10, 14, 26, 0.085)';
+      mx.fillRect(0, 0, MW, MH);
+      mx.font = fontSize + 'px monospace';
+      for (var i = 0; i < drops.length; i++) {
+        var g = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        var x = i * fontSize, y = drops[i] * fontSize;
+        mx.fillStyle = Math.random() > 0.92 ? 'rgba(170, 255, 225, 0.95)' : 'rgba(0, 210, 150, 0.55)';
+        mx.fillText(g, x, y);
+        if (y > MH && Math.random() > 0.975) drops[i] = Math.floor(Math.random() * -20);
+        drops[i]++;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ===========================================================
+     Self-contained contribution SNAKE (GitHub-style)
+     A snake sweeps a contribution grid, eating cells; the grid
+     regrows and it loops. No external dependency.
+     =========================================================== */
+  (function contribSnake() {
+    var cv = document.getElementById('snakeCanvas');
+    if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cx = cv.getContext('2d');
+    var ROWS = 7, GAP = 3, CELL = 15, STEP = 95;
+    var COLS, cells, snake, dir, row, col, len = 16, last = 0;
+
+    function levelColor(l, eaten) {
+      if (eaten || l === 0) return 'rgba(100,255,218,0.07)';
+      var a = [0, 0.22, 0.42, 0.66, 0.95][l];
+      return 'rgba(100,255,218,' + a + ')';
+    }
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function cellXY(r, c) { return { x: c * (CELL + GAP), y: r * (CELL + GAP) }; }
+
+    function setup() {
+      var wrapW = (cv.parentElement ? cv.parentElement.clientWidth : 600) - 24;
+      COLS = Math.max(20, Math.floor((wrapW + GAP) / (CELL + GAP)));
+      cv.width = COLS * (CELL + GAP) - GAP;
+      cv.height = ROWS * (CELL + GAP) - GAP;
+      cells = [];
+      for (var r = 0; r < ROWS; r++) {
+        cells[r] = [];
+        for (var c = 0; c < COLS; c++) cells[r][c] = { level: Math.floor(Math.random() * 5), eaten: false };
+      }
+      snake = []; row = 0; col = -1; dir = 1;
+    }
+    function regrow() {
+      for (var r = 0; r < ROWS; r++)
+        for (var c = 0; c < COLS; c++) { cells[r][c].eaten = false; cells[r][c].level = Math.floor(Math.random() * 5); }
+    }
+    function advance() {
+      col += dir;
+      if (col >= COLS) { col = COLS - 1; row++; dir = -1; }
+      else if (col < 0) { col = 0; row++; dir = 1; }
+      if (row >= ROWS) { regrow(); row = 0; col = 0; dir = 1; snake = []; }
+      if (cells[row] && cells[row][col]) cells[row][col].eaten = true;
+      snake.push({ r: row, c: col });
+      if (snake.length > len) snake.shift();
+    }
+    function draw(ts) {
+      if (!last) last = ts;
+      if (ts - last > STEP) { advance(); last = ts; }
+      cx.clearRect(0, 0, cv.width, cv.height);
+      for (var r = 0; r < ROWS; r++) {
+        for (var c = 0; c < COLS; c++) {
+          var p = cellXY(r, c);
+          cx.fillStyle = levelColor(cells[r][c].level, cells[r][c].eaten);
+          roundRect(cx, p.x, p.y, CELL, CELL, 3); cx.fill();
+        }
+      }
+      for (var i = 0; i < snake.length; i++) {
+        var s = snake[i], q = cellXY(s.r, s.c), t = (i + 1) / snake.length, head = i === snake.length - 1;
+        cx.fillStyle = head ? '#b6fff0' : 'rgba(0,184,255,' + (0.25 + 0.65 * t) + ')';
+        if (head) { cx.shadowColor = 'rgba(100,255,218,0.9)'; cx.shadowBlur = 14; }
+        roundRect(cx, q.x, q.y, CELL, CELL, 3); cx.fill();
+        cx.shadowBlur = 0;
+      }
+      requestAnimationFrame(draw);
+    }
+    setup();
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setup, 200); });
+    requestAnimationFrame(draw);
+  })();
+
+  /* ===========================================================
      Animated network / cyber background
      Nodes connected by links, with data "packets" travelling
      along the links. Respects reduced-motion.

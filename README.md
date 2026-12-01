@@ -1,6 +1,6 @@
-# MD Muttakin — Portfolio
+# Md Muttakin — Portfolio
 
-Professional portfolio website for **MD Muttakin** — IT Support · Networking · Cybersecurity.
+Professional portfolio website for **Md Muttakin** — IT Support · Networking · Cybersecurity.
 
 🔗 **Live:** https://muttakin210.github.io/portfolio/
 
@@ -47,4 +47,4 @@ Or just open `index.html` in a browser.
 
 ---
 
-Built by MD Muttakin · Dhaka, Bangladesh
+Built by Md Muttakin · Dhaka, Bangladesh
