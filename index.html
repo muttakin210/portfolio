@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
 </head>
 <body>
@@ -44,27 +44,37 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="hero">
-      <div class="hero__inner">
-        <p class="hero__greeting">// initializing secure session...</p>
-        <h1 class="hero__name">Md <span class="accent">Muttakin</span></h1>
-        <h2 class="hero__role">
-          <span class="prompt">root@muttakin:~$</span>
-          <span id="typed" class="typed"></span><span class="cursor">▋</span>
-        </h2>
-        <p class="hero__tagline">
-          Computer Science graduate (AIUB) building and defending networks —
-          from Cisco IOS CLI and Linux services to IDS, firewalls and SOC labs.
-        </p>
-        <div class="hero__cta">
-          <a href="#projects" class="btn btn--primary">View Projects</a>
-          <a href="#contact" class="btn btn--ghost">Get in Touch</a>
-          <a href="Md_Muttakin_CV.pdf" class="btn btn--ghost" download>Download CV</a>
+      <div class="hero__grid">
+        <div class="hero__inner">
+          <p class="hero__greeting">// initializing secure session...</p>
+          <h1 class="hero__name">Md <span class="accent">Muttakin</span></h1>
+          <h2 class="hero__role">
+            <span class="prompt">root@muttakin:~$</span>
+            <span id="typed" class="typed"></span><span class="cursor">▋</span>
+          </h2>
+          <p class="hero__tagline">
+            Computer Science graduate (AIUB) building and defending networks —
+            from Cisco IOS CLI and Linux services to IDS, firewalls and SOC labs.
+          </p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">View Projects</a>
+            <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+            <a href="Md_Muttakin_CV.pdf" class="btn btn--ghost" download>Download CV</a>
+          </div>
+          <div class="hero__social">
+            <a href="https://github.com/muttakin210" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+            <a href="https://linkedin.com/in/md-muttakin-725a61305" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+            <a href="mailto:zihanm168@gmail.com" aria-label="Email">Email</a>
+          </div>
         </div>
-        <div class="hero__social">
-          <a href="https://github.com/muttakin210" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
-          <a href="https://linkedin.com/in/md-muttakin-725a61305" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
-          <a href="mailto:zihanm168@gmail.com" aria-label="Email">Email</a>
-        </div>
+        <figure class="hero__portrait">
+          <div class="hero__portrait-frame">
+            <span class="hero__portrait-corner tl"></span>
+            <span class="hero__portrait-corner br"></span>
+            <img src="profile.jpg?v=1" alt="Md Muttakin" width="585" height="651" loading="eager" />
+            <figcaption class="hero__portrait-badge">● Available for work</figcaption>
+          </div>
+        </figure>
       </div>
       <div class="hero__scroll">scroll ↓</div>
     </section>
@@ -173,14 +183,6 @@
         <div class="gh-langs__bars" id="ghLangs"><!-- injected --></div>
       </div>
 
-      <div class="gh-cal reveal">
-        <h3 class="gh-sub">Contribution Activity</h3>
-        <div class="gh-cal__wrap">
-          <img class="github__img" loading="lazy" alt="GitHub contribution calendar for muttakin210"
-            src="https://ghchart.rshah.org/64ffda/muttakin210" />
-        </div>
-      </div>
-
       <div class="gh-snake reveal">
         <h3 class="gh-sub">Contribution Snake</h3>
         <div class="gh-snake__wrap">
@@ -265,6 +267,6 @@
     <p class="footer__meta">&copy; <span id="year"></span> · Secured with ❤ and good firewall rules</p>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
