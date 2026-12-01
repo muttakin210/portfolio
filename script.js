@@ -11,10 +11,10 @@
   /* ---------- Typing effect ---------- */
   var roles = [
     'IT Support Specialist',
-    'Network Engineer (Cisco IOS)',
-    'Linux & Server Administrator',
-    'Cybersecurity Enthusiast',
-    'SOC / IDS Lab Builder'
+    'Networking Foundation (Cisco IOS)',
+    'Linux & Server Administration',
+    'Security Lab Enthusiast',
+    'Trainee IT Support — Open to Work'
   ];
   var typedEl = document.getElementById('typed');
   var rIdx = 0, cIdx = 0, deleting = false;
@@ -145,6 +145,49 @@
       io.observe(card);
     });
   }
+
+  /* ---------- GitHub language bars ---------- */
+  var langs = [
+    { name: 'Python', pct: 27 },
+    { name: 'CSS', pct: 20 },
+    { name: 'HTML', pct: 13 },
+    { name: 'Jupyter Notebook', pct: 13 },
+    { name: 'Shell', pct: 13 },
+    { name: 'JavaScript', pct: 7 },
+    { name: 'PHP', pct: 7 }
+  ];
+  var lg = document.getElementById('ghLangs');
+  if (lg) {
+    langs.forEach(function (l) {
+      var row = document.createElement('div');
+      row.className = 'gh-lang';
+      row.innerHTML =
+        '<div class="gh-lang__top"><span class="gh-lang__name">' + l.name + '</span>' +
+        '<span class="gh-lang__pct">' + l.pct + '%</span></div>' +
+        '<div class="gh-lang__track"><div class="gh-lang__fill" style="--pct:' + l.pct + '%"></div></div>';
+      lg.appendChild(row);
+    });
+  }
+
+  /* ---------- Animated stat counters ---------- */
+  var statObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var dur = 1200, start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      statObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.gh-stat__num').forEach(function (el) { statObserver.observe(el); });
 
   /* ===========================================================
      Animated network / cyber background
