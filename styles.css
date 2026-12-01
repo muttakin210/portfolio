@@ -245,25 +245,39 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.2rem, 5vw, 2re
 .hero__portrait { margin: 0; display: flex; justify-content: center; opacity: 0; animation: fadeUp .7s .5s forwards; }
 .hero__portrait-frame {
   position: relative;
-  width: min(330px, 78vw);
-  border-radius: 18px;
-  padding: 7px;
-  background: linear-gradient(145deg, var(--accent), rgba(0, 184, 255, 0.25) 45%, var(--accent-2));
-  box-shadow: 0 25px 70px -25px var(--accent-glow), 0 0 0 1px var(--border);
+  width: min(300px, 70vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   animation: floaty 6s ease-in-out infinite;
+  filter: drop-shadow(0 22px 42px var(--accent-glow));
+}
+.hero__portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), transparent 55%, var(--accent));
+  animation: spinring 7s linear infinite;
+  z-index: 0;
 }
 .hero__portrait-frame img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: 12px;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  border-radius: 50%;
+  border: 4px solid var(--bg);
   background: var(--bg-card);
 }
 .hero__portrait-badge {
   position: absolute;
   left: 50%;
-  bottom: -14px;
+  bottom: -6px;
   transform: translateX(-50%);
+  z-index: 2;
   font-family: var(--mono);
   font-size: .72rem;
   white-space: nowrap;
@@ -273,17 +287,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.2rem, 5vw, 2re
   border-radius: 20px;
   box-shadow: 0 8px 20px -6px var(--accent-glow);
 }
-.hero__portrait-corner {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  z-index: 2;
-  border: 2px solid var(--accent);
-}
-.hero__portrait-corner.tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
-.hero__portrait-corner.br { bottom: -3px; right: -3px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
 
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes spinring { to { transform: rotate(360deg); } }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem; }
