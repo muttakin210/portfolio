@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Muttakin — IT Support · Networking · Cybersecurity</title>
+  <meta name="description" content="Portfolio of MD Muttakin — Computer Science graduate (AIUB) specialising in IT Support, Networking (Cisco IOS, OSPF, VLAN) and Cybersecurity (Suricata, Nmap, Wireshark)." />
+  <meta name="author" content="MD Muttakin" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MD Muttakin — IT Support · Networking · Cybersecurity" />
+  <meta property="og:description" content="Networking & cybersecurity portfolio: Cisco IOS, Linux, Suricata IDS, automation and SOC lab projects." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+  <!-- Animated cyber / network background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__logo">MD<span>_</span>Muttakin</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <p class="hero__greeting">// initializing secure session...</p>
+        <h1 class="hero__name">MD <span class="accent">Muttakin</span></h1>
+        <h2 class="hero__role">
+          <span class="prompt">root@muttakin:~$</span>
+          <span id="typed" class="typed"></span><span class="cursor">▋</span>
+        </h2>
+        <p class="hero__tagline">
+          Computer Science graduate (AIUB) building and defending networks —
+          from Cisco IOS CLI and Linux services to IDS, firewalls and SOC labs.
+        </p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+          <a href="Md_Muttakin_CV.pdf" class="btn btn--ghost" download>Download CV</a>
+        </div>
+        <div class="hero__social">
+          <a href="https://github.com/muttakin210" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://linkedin.com/in/md-muttakin-725a61305" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+          <a href="mailto:zihanm168@gmail.com" aria-label="Email">Email</a>
+        </div>
+      </div>
+      <div class="hero__scroll">scroll ↓</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section__head reveal">
+        <span class="section__index">01</span>
+        <h2 class="section__title">About</h2>
+        <div class="section__line"></div>
+      </div>
+      <div class="about reveal">
+        <div class="about__text">
+          <p>
+            I'm a <strong>Computer Science and Engineering graduate</strong> from American
+            International University-Bangladesh (AIUB) with hands-on IT support experience from an
+            internship at <strong>Janata Bank PLC</strong> — resolving hardware, software, printer
+            and network issues for branch staff.
+          </p>
+          <p>
+            I have a strong networking foundation (TCP/IP, VLAN, OSPF, DHCP, DNS, NAT) with
+            CLI-based configuration on <strong>Cisco IOS</strong> and <strong>Linux</strong>, plus
+            practical cybersecurity from lab projects — IDS tuning, packet analysis and host
+            hardening. I'm a collaborative, patient communicator who works well with non-technical
+            users and cross-functional teams.
+          </p>
+          <p class="about__seeking">Currently seeking a <strong>Trainee IT Support</strong> role.</p>
+        </div>
+        <aside class="about__card">
+          <div class="about__row"><span>Location</span><strong>Dhaka-1214, Bangladesh</strong></div>
+          <div class="about__row"><span>Degree</span><strong>B.Sc. CSE — AIUB</strong></div>
+          <div class="about__row"><span>Focus</span><strong>IT Support · Networking · Security</strong></div>
+          <div class="about__row"><span>Languages</span><strong>Bangla · English</strong></div>
+          <div class="about__row"><span>Status</span><strong class="online">● Open to work</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="section__head reveal">
+        <span class="section__index">02</span>
+        <h2 class="section__title">Technical Skills</h2>
+        <div class="section__line"></div>
+      </div>
+      <div class="skills" id="skillsGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="section__head reveal">
+        <span class="section__index">03</span>
+        <h2 class="section__title">Experience</h2>
+        <div class="section__line"></div>
+      </div>
+      <div class="timeline">
+        <article class="timeline__item reveal">
+          <div class="timeline__dot"></div>
+          <div class="timeline__body">
+            <div class="timeline__top">
+              <h3>IT Intern</h3>
+              <span class="timeline__org">Janata Bank PLC</span>
+            </div>
+            <ul>
+              <li>Provided first-line IT support to branch staff: troubleshot hardware, software, printer and network issues.</li>
+              <li>Collaborated daily with branch, accounts and administration teams, explaining technical issues in plain language and resolving them with minimal downtime.</li>
+              <li>Followed the bank's procedures and compliance practices; assisted with record keeping, documentation and daily office tasks, with exposure to tax/VAT processing and foreign currency exchange.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section__head reveal">
+        <span class="section__index">04</span>
+        <h2 class="section__title">Projects</h2>
+        <div class="section__line"></div>
+      </div>
+      <div class="projects" id="projectsGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section class="section" id="github">
+      <div class="section__head reveal">
+        <span class="section__index">05</span>
+        <h2 class="section__title">GitHub Activity</h2>
+        <div class="section__line"></div>
+      </div>
+      <p class="github__lead reveal">Live stats and contribution activity from <a href="https://github.com/muttakin210" target="_blank" rel="noopener">@muttakin210</a>.</p>
+      <div class="github__stats reveal">
+        <img class="github__img" loading="lazy" alt="GitHub stats"
+          src="https://github-readme-stats.vercel.app/api?username=muttakin210&show_icons=true&hide_border=true&bg_color=0a0e1a&title_color=64ffda&icon_color=64ffda&text_color=c6d2e0&ring_color=64ffda" />
+        <img class="github__img" loading="lazy" alt="Top languages"
+          src="https://github-readme-stats.vercel.app/api/top-langs/?username=muttakin210&layout=compact&hide_border=true&bg_color=0a0e1a&title_color=64ffda&text_color=c6d2e0" />
+      </div>
+      <div class="github__streak reveal">
+        <img class="github__img" loading="lazy" alt="GitHub streak"
+          src="https://streak-stats.demolab.com?user=muttakin210&hide_border=true&background=0a0e1a&stroke=64ffda&ring=64ffda&fire=64ffda&currStreakLabel=64ffda&sideLabels=c6d2e0&dates=8595a8&sideNums=c6d2e0&currStreakNum=c6d2e0&dayLabels=8595a8" />
+      </div>
+      <div class="github__graph reveal">
+        <img class="github__img" loading="lazy" alt="Contribution graph"
+          src="https://github-readme-activity-graph.vercel.app/graph?username=muttakin210&bg_color=0a0e1a&color=64ffda&line=64ffda&point=ffffff&area=true&hide_border=true" />
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="section__head reveal">
+        <span class="section__index">06</span>
+        <h2 class="section__title">Education</h2>
+        <div class="section__line"></div>
+      </div>
+      <div class="edu">
+        <div class="edu__item reveal">
+          <div class="edu__year">2023 — 2026</div>
+          <div class="edu__body">
+            <h3>B.Sc. in Computer Science and Engineering (CSE)</h3>
+            <p>American International University-Bangladesh (AIUB) — Graduated</p>
+          </div>
+        </div>
+        <div class="edu__item reveal">
+          <div class="edu__year">2021</div>
+          <div class="edu__body">
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <p>Dr. Mahabubur Rahman Mollah College</p>
+          </div>
+        </div>
+        <div class="edu__item reveal">
+          <div class="edu__year">2019</div>
+          <div class="edu__body">
+            <h3>Secondary School Certificate (SSC)</h3>
+            <p>Kamalapur School and College</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--contact" id="contact">
+      <div class="section__head reveal">
+        <span class="section__index">07</span>
+        <h2 class="section__title">Get in Touch</h2>
+        <div class="section__line"></div>
+      </div>
+      <div class="contact reveal">
+        <p class="contact__lead">
+          Open to <strong>Trainee IT Support</strong>, networking and junior security roles.
+          The fastest way to reach me:
+        </p>
+        <div class="contact__grid">
+          <a class="contact__card" href="mailto:zihanm168@gmail.com">
+            <span class="contact__label">Email</span>
+            <span class="contact__value">zihanm168@gmail.com</span>
+          </a>
+          <a class="contact__card" href="tel:+8801960022518">
+            <span class="contact__label">Phone</span>
+            <span class="contact__value">+880 1960 022518</span>
+          </a>
+          <a class="contact__card" href="https://linkedin.com/in/md-muttakin-725a61305" target="_blank" rel="noopener">
+            <span class="contact__label">LinkedIn</span>
+            <span class="contact__value">md-muttakin</span>
+          </a>
+          <a class="contact__card" href="https://github.com/muttakin210" target="_blank" rel="noopener">
+            <span class="contact__label">GitHub</span>
+            <span class="contact__value">@muttakin210</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <strong>MD Muttakin</strong> · Dhaka, Bangladesh</p>
+    <p class="footer__meta">&copy; <span id="year"></span> · Secured with ❤ and good firewall rules</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
